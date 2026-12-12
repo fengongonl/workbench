@@ -1,5 +1,5 @@
 {
-	"name": "astro-blog-starter-template",
+	"name": "workbench",
 	"compatibility_date": "2025-10-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"main": "./dist/_worker.js/index.js",
@@ -10,5 +10,12 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "workbench1",
+			"database_id": "3c01fb42-1ae0-45f0-9788-28265fd35008"
+		}
+	]
 }

@@ -1,6 +1,6 @@
 {
-	"name": "astro-blog-starter-template",
-	"description": "Build a personal website, blog, or portfolio with Astro.",
+	"name": "workbench",
+	"description": "个人工作台：日志、待办、书签（Astro + Cloudflare Workers + D1）",
 	"cloudflare": {
 		"label": "Astro Framework Starter",
 		"products": [
@@ -13,9 +13,6 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "12.6.12",
-		"@astrojs/mdx": "4.3.13",
-		"@astrojs/rss": "4.0.14",
-		"@astrojs/sitemap": "3.6.1",
 		"astro": "5.16.9",
 		"typescript": "5.9.3"
 	},
@@ -28,12 +25,14 @@
 	"private": true,
 	"scripts": {
 		"astro": "astro",
-		"build": "astro build",
+		"build": "node --require ./scripts/fs-copy-fallback.cjs ./node_modules/astro/astro.js build",
 		"cf-typegen": "wrangler types",
-		"check": "astro build && tsc && wrangler deploy --dry-run",
+		"check": "npm run build && tsc --noEmit && wrangler deploy --dry-run",
 		"deploy": "wrangler deploy",
 		"dev": "astro dev",
-		"preview": "astro build && wrangler dev"
+		"preview": "npm run build && wrangler dev",
+		"db:schema:local": "wrangler d1 execute workbench1 --local --file=src/db/schema.sql",
+		"db:schema:remote": "wrangler d1 execute workbench1 --remote --file=src/db/schema.sql"
 	},
 	"type": "module"
 }
